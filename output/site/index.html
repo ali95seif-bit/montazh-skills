@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Content Academy</title>
+<meta name="claude:search" content="Bilingual Russian and Kyrgyz website of Content Academy, a Bishkek content and Instagram marketing team. Visitors browse services, client accounts, growth results and projects, switch language and write on WhatsApp. Deep navy agency landing page with orange headings, lime highlights and real camera footage, studio photos and a star-rating review form.">
+<meta name="description" content="Content Academy, Бишкек. Помогаем бизнесу находить клиентов через Instagram: стратегия, контент, маркетинг.">
+<meta name="theme-color" content="#040e29">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Geologica:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#home"><img src="img/logo.jpg" alt="" width="44" height="44"><span>Content Academy</span></a>
+  <nav id="nav">
+    <a href="#home" data-ky="Башкы бет">Главная</a>
+    <a href="#services" data-ky="Кызматтар">Услуги</a>
+    <a href="#clients" data-ky="Кардарлар">Клиенты</a>
+    <a href="#experience" data-ky="Тажрыйба">Опыт</a>
+    <a href="#projects" data-ky="Долбоорлор">Проекты</a>
+    <a href="#about" data-ky="Биз жөнүндө">О нас</a>
+    <a href="#reviews" data-ky="Пикирлер">Отзывы</a>
+    <a href="#contacts" data-ky="Байланыш">Контакты</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Язык / Тил"><button id="lang-ru" aria-label="Русский">RU</button><button id="lang-ky" aria-label="Кыргызча">KG</button></div>
+  <button id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</header>
+
+<main>
+<section id="home">
+  <video class="bgv" autoplay muted loop playsinline poster="img/hero.jpg" aria-hidden="true"><source src="img/hero.mp4" type="video/mp4"></video><div class="floor" aria-hidden="true"></div>
+  <div class="wrap hero">
+    <div class="intro">
+      <h1 data-ky="Бизнеске Instagram аркылуу кардар алып келебиз">Приводим бизнесу клиентов через Instagram</h1>
+      <p class="lead" data-ky="Биз — Бишкектеги Content Academy командасы. Стратегия түзүп, контент жасап, брендиңизди таанытабыз: адамдар жазылып, сизден сатып алышы үчүн.">Мы — команда Content Academy из Бишкека. Создаём контент, выстраиваем стратегию и маркетинг, чтобы о вашем бренде узнавали, подписывались и покупали.</p>
+      <div class="btns">
+        <a class="btn" data-wa data-ky="WhatsApp'ка жазуу">Написать в WhatsApp</a>
+        <a class="btn ghost" href="#projects" data-ky="Натыйжаларды көрүү">Смотреть результаты</a>
+      </div>
+      <p class="proof"><b id="heroGain"></b> <span data-ky="жаңы жазылуучу кардарларыбыздын аккаунттарында">новых подписчиков в аккаунтах наших клиентов</span></p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="phone"><div class="screen">
+        <div class="ph-top"><b>contentacademy.kg</b></div>
+        <div class="ph-prof"><img src="img/logo.jpg" alt="Логотип Content Academy"><div><b data-ky="КОНТЕНТ АКАДЕМИЯ">КОНТЕНТ АКАДЕМИЯ</b><span data-ky="Бизнес үчүн маркетинг жана контент командасы">Команда маркетинга и контента для бизнеса</span></div></div>
+        <div class="ph-st"><span><b>40</b><i data-ky="жарыялоо">публикаций</i></span><span><b>3 028</b><i data-ky="жазылуучу">подписчиков</i></span><span><b>11</b><i data-ky="жазылуу">подписок</i></span></div>
+        <div class="ph-bt"><span data-ky="Жазылуу">Подписаться</span><span data-ky="Билдирүү">Сообщение</span></div>
+        <div class="ph-grid"><img src="img/reel1.jpg" alt=""><img src="img/reel2.jpg" alt=""><img src="img/reel3.jpg" alt=""><img src="img/reel4.jpg" alt=""><img src="img/reel5.jpg" alt=""><img src="img/reel6.jpg" alt=""></div>
+      </div></div>
+      <div class="chip c1"><span><span data-ky="сатуунун эң чоң өсүшү">лучший рост продаж</span><b id="chipX"></b></span></div>
+      <div class="chip c2"><span><span data-ky="нөлдөн баштап">с нуля</span><b id="chipZ"></b></span></div>
+    </div>
+  </div>
+  <div class="caps"><div class="wrap scroll" id="caps"></div></div>
+</section>
+
+<section id="services"><div class="wrap">
+  <div class="head"><h2 data-ky="Биздин кызматтар">Наши услуги</h2><p data-ky="Бир кызматты тандаңыз же баарын бизге тапшырыңыз. Ичинде эмне бар экенин көрүү үчүн карточканы басыңыз.">Выберите одну услугу или доверьте нам всё сразу. Нажмите на карточку, чтобы увидеть, что входит.</p></div>
+  <div class="srv" id="srv"></div>
+</div></section>
+
+<section id="clients"><div class="wrap">
+  <div class="head row"><div><h2 data-ky="Биз иштеген аккаунттар">Аккаунты, с которыми мы работаем</h2><p data-ky="Бул бизнестер азыр биз менен иштейт. Кирип, өзүңүз көрүңүз.">Эти компании сотрудничают с нами сейчас. Зайдите и посмотрите сами.</p></div>
+  <div class="arrows" id="arrows"><button id="prev" aria-label="Назад">←</button><button id="next" aria-label="Вперёд">→</button></div></div>
+  <div class="gal scroll" id="gal" tabindex="0" aria-label="Аккаунты клиентов"></div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="head"><h2 data-ky="Тажрыйбабыз сандарда">Наш опыт в цифрах</h2></div>
+  <div class="nums" id="nums"></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-res" aria-controls="p-res" data-ky="Натыйжалар">Результаты</button>
+    <button role="tab" id="t-how" aria-controls="p-how" data-ky="Кантип иштейбиз">Как мы работаем</button>
+  </div>
+  <div class="panel" role="tabpanel" id="p-res" aria-labelledby="t-res">
+    <p class="key"><i class="sw a"></i><span data-ky="бизге чейин">до нас</span> <i class="sw b"></i><span data-ky="биз менен өскөнү">прирост с нами</span></p>
+    <div id="bars"></div>
+  </div>
+  <div class="panel" role="tabpanel" id="p-how" aria-labelledby="t-how" hidden><ol class="steps">
+    <li><h3 data-ky="Таанышуу">Знакомимся</h3><p data-ky="Бизнесиңизди, товарыңызды жана максатыңызды талкуулайбыз.">Обсуждаем ваш бизнес, товар и цель.</p></li>
+    <li><h3 data-ky="Стратегия">Стратегия</h3><p data-ky="Кимге, эмнени жана кантип көрсөтөрүбүздү чечебиз.">Решаем, кому, что и как показывать.</p></li>
+    <li><h3 data-ky="Контент">Контент</h3><p data-ky="Ойлоп табабыз, тартабыз, монтаждайбыз жана жарыялайбыз.">Придумываем, снимаем, монтируем и публикуем.</p></li>
+    <li><h3 data-ky="Өсүш">Рост</h3><p data-ky="Натыйжаны карап, иштегенди күчөтөбүз.">Смотрим на результат и усиливаем то, что работает.</p></li>
+  </ol></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <div class="head row"><div><h2 data-ky="Биздин долбоорлор">Наши проекты</h2><p data-ky="Ар бир долбоордун милдетин, жумушун жана натыйжасын ачып көрүңүз.">Откройте проект, чтобы увидеть задачу, работу и результат.</p></div>
+  <div class="tabs" id="filter"><button data-f="all" data-ky="Баары">Все</button><button data-f="food" data-ky="Тамак-аш">Еда и кафе</button><button data-f="shop" data-ky="Дүкөндөр">Магазины</button></div></div>
+  <div class="prj" id="prj"></div>
+</div></section>
+
+<div class="photo" role="img" aria-label="Съёмка в студии"></div>
+
+<section id="about"><div class="wrap ab">
+  <figure><img src="img/reel2.jpg" alt="Команда Content Academy: Сейтек, Куба, Элмир, Гулина"><figcaption><b data-ky="Биздин команда">Наша команда</b><span data-ky="Сейтек, Куба, Элмир, Гулина">Сейтек, Куба, Элмир, Гулина</span></figcaption></figure>
+  <div>
+    <h2 data-ky="Биз жөнүндө">О нас</h2>
+    <div class="acc">
+      <details name="ab" open><summary data-ky="Биз кимбиз">Кто мы</summary><p data-ky="Биз — Content Academy, интернет-маркетинг менен алектенген Бишкектеги команда. Бизнеске Instagram жана башка социалдык тармактар аркылуу кардар табууга жардам беребиз.">Мы — Content Academy, команда интернет-маркетинга из Бишкека. Помогаем бизнесу находить клиентов через Instagram и другие соцсети.</p></details>
+      <details name="ab"><summary data-ky="Эмне кылабыз">Чем занимаемся</summary><ul><li data-ky="Бизнесиңизге ылайыктуу стратегия түзөбүз">Составляем стратегию под ваш бизнес</li><li data-ky="Кызыктуу контент жасайбыз">Создаём интересный контент</li><li data-ky="Брендиңизди таанытабыз">Делаем бренд узнаваемым</li><li data-ky="Жазылуучу жана кардар тартабыз">Привлекаем подписчиков и клиентов</li><li data-ky="Сатууну көбөйтүүгө жардам беребиз">Помогаем увеличивать продажи</li></ul></details>
+      <details name="ab"><summary data-ky="Максатыбыз">Наши цели</summary><p data-ky="Бүгүн адамдар товарды жана кызматты социалдык тармактардан издешет. Биздин милдет — алар дал сизди таап, сизди тандашы.">Сегодня люди ищут товары и услуги в соцсетях. Наша задача — чтобы они нашли именно вас и выбрали вас.</p></details>
+      <details name="ab"><summary data-ky="Иштөө принциптерибиз">Принципы работы</summary><ul><li data-ky="Система: контент менен маркетинг чогуу иштейт">Система: контент и маркетинг работают вместе</li><li data-ky="Ар бир бизнеске өзүнчө стратегия">Своя стратегия для каждого бизнеса</li><li data-ky="Кооз сүрөт эмес, сатуу биринчи орунда">На первом месте продажи, а не просто красивая картинка</li></ul></details>
+      <details name="ab"><summary data-ky="Эмне үчүн бизди тандашат">Почему выбирают нас</summary><p data-ky="Натыйжабызды текшерсе болот: кардарларыбыздын аккаунттары ачык. Кааласаңыз, азыр кирип көрүңүз.">Наши результаты можно проверить: аккаунты клиентов открыты, зайдите в любой прямо сейчас.</p><a class="more-l" href="#clients" data-ky="Аккаунттарды көрүү">Посмотреть аккаунты</a></details>
+    </div>
+  </div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <div class="head"><h2 data-ky="Пикирлер">Отзывы</h2><p data-ky="Биз менен иштедиңизби? Жылдызча коюп, пикириңизди жазыңыз.">Работали с нами? Поставьте звёзды и напишите, как всё прошло.</p></div>
+  <div class="rev" id="rev"></div>
+  <div class="rvw">
+    <form id="rform" novalidate>
+      <h3 data-ky="Пикир жазуу">Написать отзыв</h3>
+      <fieldset class="stars"><legend data-ky="Сиздин баа">Ваша оценка</legend><div id="stars"></div></fieldset>
+      <div class="two"><div><label for="r-name" data-ky="Атыңыз">Ваше имя</label><input id="r-name" autocomplete="name" maxlength="60"></div><div><label for="r-biz" data-ky="Бизнесиңиз">Ваш бизнес</label><input id="r-biz" maxlength="60"></div></div>
+      <label for="r-text" data-ky="Пикириңиз">Ваш отзыв</label><textarea id="r-text" rows="4" maxlength="600"></textarea>
+      <p class="err" id="r-err" role="alert"></p>
+      <a class="btn" id="r-go" target="_blank" rel="noopener" data-ky="Пикирди жөнөтүү">Отправить отзыв</a>
+      <small data-ky="Пикир бизге WhatsApp аркылуу келет. Текшергенден кийин сайтка чыгарабыз.">Отзыв придёт нам в WhatsApp. После проверки мы разместим его на сайте.</small>
+    </form>
+    <div class="pv"><p data-ky="Пикириңиз сайтта ушундай көрүнөт">Так ваш отзыв будет выглядеть на сайте</p><div id="pv"></div></div>
+  </div>
+</div></section>
+
+<section id="contacts"><div class="wrap con">
+  <div>
+    <h2 data-ky="Кийинки ийгиликтүү долбоор — сиздин бизнес">Следующий кейс — ваш бизнес</h2>
+    <p class="lead" data-ky="Бизге жазыңыз, бизнесиңизди кантип өнүктүрүүнү чогуу сүйлөшөбүз.">Напишите нам, и мы обсудим, как привлечь клиентов именно вам.</p>
+    <a class="tel" data-tel></a>
+    <div class="btns"><a class="btn" data-wa data-ky="WhatsApp'ка жазуу">Написать в WhatsApp</a><a class="btn ghost" data-tel-btn data-ky="Чалуу">Позвонить</a></div>
+    <dl><div><dt>Instagram</dt><dd><a data-ig>@contentacademy.kg</a></dd></div><div><dt data-ky="Шаар">Город</dt><dd data-ky="Бишкек, Кыргызстан">Бишкек, Кыргызстан</dd></div></dl>
+  </div>
+  <form id="form">
+    <h3 data-ky="Билдирүү даярдоо">Быстрая заявка</h3>
+    <label for="f-name" data-ky="Атыңыз">Ваше имя</label><input id="f-name" autocomplete="name">
+    <label for="f-biz" data-ky="Бизнесиңиз">Ваш бизнес</label><input id="f-biz">
+    <label for="f-srv" data-ky="Кызмат">Что нужно</label><select id="f-srv"></select>
+    <label for="f-msg" data-ky="Билдирүү">Сообщение</label><textarea id="f-msg" rows="3"></textarea>
+    <a class="btn" id="f-go" target="_blank" rel="noopener" data-ky="WhatsApp аркылуу жөнөтүү">Отправить в WhatsApp</a>
+    <small data-ky="WhatsApp даяр текст менен ачылат, сизге жөнөтүү баскычын басуу гана калат.">Откроется WhatsApp с готовым текстом, останется нажать «Отправить».</small>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><a class="logo" href="#home"><img src="img/logo.jpg" alt="" width="44" height="44"><span>Content Academy</span></a><div class="fl" id="fl"></div></div></footer>
+<a id="up" href="#home" aria-label="На главную">↑</a>
+<dialog id="dlg" aria-labelledby="dlg-h"><button id="dlg-x" aria-label="Закрыть">×</button><div id="dlg-b"></div></dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
