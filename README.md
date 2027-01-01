@@ -53,6 +53,7 @@
 | `site-studio` | сайт для бизнеса на русском и кыргызском: реальные фото, заявки и отзывы в WhatsApp, публикация в интернет |
 | `frontend-design`, `theme-factory`, `web-artifacts-builder`, `webapp-testing` | официальные скиллы Anthropic для сайтов: дизайн, палитры, React, проверка (лицензия Apache 2.0) |
 | `frontend-design-anchors` | 8 готовых смелых стилей для сайта: швейцарский, брутализм, ретро-неон, природный и др. Автор Ilm-Alan, [исходник](https://github.com/Ilm-Alan/frontend-design), лицензия MIT |
+| `ui-ux-pro-max` | справочник дизайна с поиском: палитры под вид бизнеса, стили, пары шрифтов, правила удобства. Автор Next Level Builder, [исходник](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), лицензия MIT |
 | `design-taste-frontend` | сайты с продуманным необычным дизайном и проверкой в браузере (Taste Skill 2.6, облегчённая сборка). Автор Leonxlnx, [исходник](https://github.com/Leonxlnx/taste-skill), лицензия MIT |
 | `taste-copywriting` | тексты для сайта простым языком: заголовки, кнопки, формы. Автор Leonxlnx, [исходник](https://github.com/Leonxlnx/taste-skill), лицензия MIT |
 
