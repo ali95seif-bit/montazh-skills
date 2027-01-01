@@ -53,6 +53,7 @@
 | `site-studio` | сайт для бизнеса на русском и кыргызском: реальные фото, заявки и отзывы в WhatsApp, публикация в интернет |
 | `frontend-design`, `theme-factory`, `web-artifacts-builder`, `webapp-testing` | официальные скиллы Anthropic для сайтов: дизайн, палитры, React, проверка (лицензия Apache 2.0) |
 | `frontend-design-anchors` | 8 готовых смелых стилей для сайта: швейцарский, брутализм, ретро-неон, природный и др. Автор Ilm-Alan, [исходник](https://github.com/Ilm-Alan/frontend-design), лицензия MIT |
+| `taste-copywriting` | тексты для сайта простым языком: заголовки, кнопки, формы. Автор Leonxlnx, [исходник](https://github.com/Leonxlnx/taste-skill), лицензия MIT |
 
 **Не вошли:** `capcut-effects` и `yt-claude-montage` (им нужен CapCut на компьютере), `shorts` (730 МБ и настроен под Windows).
 
