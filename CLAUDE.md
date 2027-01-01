@@ -5,13 +5,14 @@
 Пользователь не программист. Пиши по-русски, коротко и просто, код не показывай.
 
 ## Порядок работы
-1. **Скачай видео.** Ссылка Google Drive → `gdown --fuzzy "<ссылка>" -O input/`. Если gdown пишет про доступ — попроси пользователя открыть файл «Все, у кого есть ссылка». Несколько ссылок — скачай все.
+1. **Скачай видео.** Сначала подготовь Python (пункт 3), `gdown` ставится вместе с ним. Ссылка Google Drive → `gdown "<ссылка>" -O input/`. Если gdown пишет про доступ — попроси пользователя открыть файл «Все, у кого есть ссылка». Несколько ссылок — скачай все.
 2. **Монтируй по скиллу**, который назвал пользователь. Папку проекта создавай в `work/<имя-ролика>/`, шаблон скилла копируй туда. Если скилл не назван — спроси, какой.
 3. **Отличия облака от компьютера** (правила скиллов про это не знают):
-   - Это Linux: Python — `python3`, Chrome — `/usr/bin/google-chrome`. Если `.venv` нет, используй системный `python3`.
-   - **Python-пакеты ставь через `uv`, не через pip.** В новой сессии их может не быть. Перед первым монтажом проверь `python3 -c "import faster_whisper, whisper, cv2, mediapipe, sherpa_onnx, gdown, google.genai"`; если ошибка — поставь сам, не спрашивая (около 40 секунд):
-     `uv pip install --system faster-whisper openai-whisper google-genai yt-dlp numpy soundfile pillow opencv-python-headless mediapipe sherpa-onnx gdown`
-     Нет самого `uv` — сначала `python3 -m pip install uv`. Другие пакеты тоже ставь через `uv pip install --system`.
+   - Это Linux: Chrome — `/usr/bin/google-chrome`, Python для монтажа — `.venv/bin/python` в корне репозитория (версия 3.12).
+   - **Python и пакеты ставь через `uv`, не через pip.** В новой сессии `.venv` нет. Перед первым монтажом проверь `.venv/bin/python -c "import faster_whisper, whisper, cv2, mediapipe, sherpa_onnx, gdown, google.genai"`; если ошибка — поставь сам, не спрашивая (около 30 секунд), из корня репозитория:
+     `uv python install 3.12 && uv venv --allow-existing --managed-python --python 3.12 .venv && uv pip install --python .venv/bin/python faster-whisper openai-whisper google-genai yt-dlp numpy soundfile pillow opencv-python-headless mediapipe sherpa-onnx gdown`
+     Нет самого `uv` — сначала `python3 -m pip install uv`. Другие пакеты ставь через `uv pip install --python .venv/bin/python`.
+     Скрипты скиллов вызывают `python3`, `gdown`, `whisper` по имени, поэтому в начале каждой команды пиши `export PATH="<корень репозитория>/.venv/bin:$PATH"`. Если `.venv` не собрался — используй системный `python3`.
    - Видеокарты нет: распознавание идёт на процессоре, это нормально. Не запускай несколько рендеров одновременно.
    - Показать кадры на экране нельзя. Где скилл просит «покажи лист кадров и дождись ок» — пришли 1–2 кадра картинкой в чат, если можешь; если нет — опиши словами и продолжай, не жди подтверждения, если пользователь не просил.
    - CapCut здесь нет. Скиллы под CapCut в этот репозиторий не входят.
