@@ -50,6 +50,8 @@
 | `red-collage`, `paper-history` | ролики-коллажи голосом за кадром |
 | `cartoon-3d`, `cartoon-3d-short` | 3D-мультики |
 | `yt-*` | сценарии, названия, описания, план, разбор канала — без монтажа |
+| `site-studio` | сайт для бизнеса на русском и кыргызском: реальные фото, заявки и отзывы в WhatsApp, публикация в интернет |
+| `frontend-design`, `theme-factory`, `web-artifacts-builder`, `webapp-testing` | официальные скиллы Anthropic для сайтов: дизайн, палитры, React, проверка (лицензия Apache 2.0) |
 
 **Не вошли:** `capcut-effects` и `yt-claude-montage` (им нужен CapCut на компьютере), `shorts` (730 МБ и настроен под Windows).
 
