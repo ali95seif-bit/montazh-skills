@@ -10,7 +10,7 @@
 3. **Отличия облака от компьютера** (правила скиллов про это не знают):
    - Это Linux: Chrome — `/usr/bin/google-chrome`, Python для монтажа — `.venv/bin/python` в корне репозитория (версия 3.12).
    - **Python и пакеты ставь через `uv`, не через pip.** В новой сессии `.venv` нет. Перед первым монтажом проверь `.venv/bin/python -c "import faster_whisper, whisper, cv2, mediapipe, sherpa_onnx, gdown, google.genai"`; если ошибка — поставь сам, не спрашивая (около 30 секунд), из корня репозитория:
-     `uv python install 3.12 && uv venv --allow-existing --managed-python --python 3.12 .venv && uv pip install --python .venv/bin/python faster-whisper openai-whisper google-genai yt-dlp numpy soundfile pillow opencv-python-headless mediapipe sherpa-onnx gdown`
+     `uv python install 3.12 && uv venv --allow-existing --managed-python --python 3.12 .venv && uv pip install --python .venv/bin/python faster-whisper 'av<17' openai-whisper google-genai yt-dlp numpy soundfile pillow opencv-python-headless mediapipe sherpa-onnx gdown`
      Нет самого `uv` — сначала `python3 -m pip install uv`. Другие пакеты ставь через `uv pip install --python .venv/bin/python`.
      Скрипты скиллов вызывают `python3`, `gdown`, `whisper` по имени, поэтому в начале каждой команды пиши `export PATH="<корень репозитория>/.venv/bin:$PATH"`. Если `.venv` не собрался — используй системный `python3`.
    - Видеокарты нет: распознавание идёт на процессоре, это нормально. Не запускай несколько рендеров одновременно.

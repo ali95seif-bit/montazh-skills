@@ -20,7 +20,7 @@ fi
 
 # 3. Python-пакеты: распознавание речи, лицо, картинки, скачивание с Google Drive
 #    Ставим через uv (быстрее pip); если uv не сработал — обычным pip.
-PIP_PKGS="faster-whisper openai-whisper google-genai yt-dlp numpy soundfile pillow opencv-python-headless mediapipe sherpa-onnx gdown"
+PIP_PKGS="faster-whisper av<17 openai-whisper google-genai yt-dlp numpy soundfile pillow opencv-python-headless mediapipe sherpa-onnx gdown"
 command -v uv >/dev/null || python3 -m pip install -q uv || python3 -m pip install -q --break-system-packages uv || true
 uv pip install -q --system $PIP_PKGS || uv pip install -q --system --break-system-packages $PIP_PKGS \
   || python3 -m pip install -q $PIP_PKGS || python3 -m pip install -q --break-system-packages $PIP_PKGS
