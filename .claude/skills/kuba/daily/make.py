@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ежедневный ролик про монтаж (стиль Куба, без голоса).  python3 make.py story.json OUT.mp4 REPO
+"""Ежедневный ролик про монтаж (стиль Куба). Голос по желанию: в story.json "voice":{"file":"voice.mp3","parts":[[начало,конец] на каждую сцену]}.  python3 make.py story.json OUT.mp4 REPO
 Из story.json собирает сцены, звук и рендерит HyperFrames. Рядом с OUT кладёт check.jpg."""
 import sys,json,random,subprocess,os,shutil,html as H,re
 import numpy as np,soundfile as sf
@@ -31,6 +31,8 @@ for i,s in enumerate(sc):
     if t=='compare': lim('pair',(2,2),22)
     if t in('number','clock') and not 1<=len(s.get('mark',''))<=4: err.append(f'сцена {i+1}: mark 1-4 знака')
     if t=='cta' and not 1<=len(s.get('comment',''))<=20: err.append(f'сцена {i+1}: comment до 20 знаков')
+VO=story.get('voice')
+if VO and (not os.path.exists(VO.get('file','')) or len(VO.get('parts',[]))!=len(sc) or any(b<=a for a,b in VO['parts'])): err.append('voice: нужен файл и parts [начало,конец] на каждую сцену')
 if err: sys.exit('ОШИБКИ В story.json:\n'+'\n'.join(err))
 R=random.Random(story['title']);B1,B2,AC=THEMES[story['theme']];RED='#ff3b2f'
 js=[];cue=[];J=js.append;esc=H.escape
@@ -113,7 +115,9 @@ MIN=dict(cut=2.9,subs=2.8,zoom=2.7,light=2.6,audio=2.8,chat=2.9,compare=3.3,list
 t=0.;sts='';T=[]
 for n,s in enumerate(sc):
     words=sum(len(l.split()) for l in s['lines']);land=t+(0 if n==0 else .1)
-    d=max(MIN[s['type']],1.5+.3*words)+(0 if n else .2);T.append(t);h='';wi=0
+    d=max(MIN[s['type']],1.5+.3*words)+(0 if n else .2)
+    if VO: d=max(d if s['type']!='cta' else 3.2,.15+VO['parts'][n][1]-VO['parts'][n][0]+(1.0 if s['type']=='cta' else .25))
+    T.append(t);h='';wi=0
     for l in s['lines']:
         row=''
         for part in re.findall(r'\*[^*]+\*|[^\s*]+',l):
@@ -126,7 +130,8 @@ for n,s in enumerate(sc):
     x,y,z,r=POS[n];sts+=f'<section class="st" id="S{n}" style="transform:translate3d({x}px,{y}px,{z}px) rotateY({r}deg)"><div class="fl"></div><div class="g">{h}</div>{obj(n,s,land+.1+wi*.07)}</section>'
     t+=d
 DUR=round(t,2);MV=.72
-if not 14<=DUR<=24: sys.exit(f'ОШИБКА: длительность {DUR} с, нужно 14-24. Измени число сцен или слов.')
+HI=30 if VO else 24
+if not 14<=DUR<=HI: sys.exit(f'ОШИБКА: длительность {DUR} с, нужно 14-{HI}. Измени число сцен или слов.')
 for n in range(1,len(sc)):
     a,b=POS[n-1],POS[n];q=T[n]-.45;cue.append(('whoosh' if n%2 else 'rev',q+.36,-17,1))
     J(f"tl.set('#S{n}',{{visibility:'hidden'}},0).set('#S{n}',{{visibility:'visible'}},{q:.3f}).set('#S{n-1}',{{visibility:'hidden'}},{q+.45:.3f});")
@@ -181,7 +186,13 @@ for k,at,db,pk in cue:
     s=S[k];i=int(at*SR)-(int(np.abs(s).max(1).argmax()) if pk else 0)
     if i<0: s=s[-i:];i=0
     s=s[:len(X)-i];X[i:i+len(s)]+=s*10**((db+5)/20)
-sf.write(W+'/raw.wav',M+X[:N],SR,subtype='FLOAT')
+V=0
+if VO:
+    v=ld(VO['file'],'highpass=f=70,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=120:makeup=2,loudnorm=I=-15.5:TP=-2:LRA=8');V=np.zeros((N,2),np.float32);f=480
+    for (a,b),q in zip(VO['parts'],T):
+        p=v[int(a*SR):int(b*SR)].copy();p[:f]*=np.linspace(0,1,f)[:,None];p[-f:]*=np.linspace(1,0,f)[:,None];i=int((q+.15)*SR);p=p[:N-i];V[i:i+len(p)]+=p
+    e=np.convolve(np.abs(V).max(1),np.ones(9600)/9600,'same');M*=(.28*(1-.4*np.clip(e/.05,0,1)))[:,None];X*=.45
+sf.write(W+'/raw.wav',M+X[:N]+V,SR,subtype='FLOAT')
 subprocess.run(['ffmpeg','-v','error','-y','-i',W+'/raw.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=9,alimiter=limit=0.8:level=0','-ar','48000',W+'/assets/mix.wav'],check=True)
 json.dump(dict(dur=DUR,starts=[round(x,2) for x in T]),open(W+'/times.json','w'));print('длительность',DUR,'сцены',[round(x,2) for x in T],flush=True)
 if '--no-render' in sys.argv: sys.exit()
