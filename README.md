@@ -55,6 +55,7 @@
 | `frontend-design-anchors` | 8 готовых смелых стилей для сайта: швейцарский, брутализм, ретро-неон, природный и др. Автор Ilm-Alan, [исходник](https://github.com/Ilm-Alan/frontend-design), лицензия MIT |
 | `ui-ux-pro-max` | справочник дизайна с поиском: палитры под вид бизнеса, стили, пары шрифтов, правила удобства. Автор Next Level Builder, [исходник](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), лицензия MIT |
 | `gsap-*` (8 штук) | анимации для сайтов: плавное движение, эффекты при прокрутке. Официальные скиллы GSAP, [исходник](https://github.com/greensock/gsap-skills), лицензия MIT |
+| `design-review-agent` | разбор дизайна сайта с отчётом и списком правок; по желанию второе мнение от Google Gemini (нужен ключ). [Исходник](https://github.com/veluthoor/ui-ux-design-review-agent), лицензия MIT |
 | `impeccable` | разбор и доводка дизайна готового сайта (только тексты-инструкции, без загружаемой программы). Автор Paul Bakaus, [исходник](https://github.com/pbakaus/impeccable), лицензия Apache 2.0 |
 | `design-taste-frontend` | сайты с продуманным необычным дизайном и проверкой в браузере (Taste Skill 2.6, облегчённая сборка). Автор Leonxlnx, [исходник](https://github.com/Leonxlnx/taste-skill), лицензия MIT |
 | `taste-copywriting` | тексты для сайта простым языком: заголовки, кнопки, формы. Автор Leonxlnx, [исходник](https://github.com/Leonxlnx/taste-skill), лицензия MIT |
