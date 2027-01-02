@@ -43,10 +43,18 @@ function render() {
 }
 function projects() {
   $$('#filter button').forEach(b => { b.classList.toggle('on', b.dataset.f === filter); b.setAttribute('aria-pressed', b.dataset.f === filter) });
-  $('prj').innerHTML = clients.filter(c => filter === 'all' || c.type === filter).map(c => `<button data-p="${esc(c.id)}"><span class="im"><img src="${esc(c.photo || c.logo)}" alt="" loading="lazy"></span><span class="nm">${esc(c.name)}</span><span>${L(c.kind)}</span><b>${L(c.sales)}</b></button>`).join('');
+  $('prj').innerHTML = clients.filter(c => filter === 'all' || c.type === filter).map(c => `<button data-p="${esc(c.id)}"><span class="im"><img src="${esc(c.photo || c.logo)}" alt="" loading="lazy"></span><span class="nm">${esc(c.name)}</span><span>${L(c.kind)}</span><b>${c.salesX ? `<i>×${c.salesX}</i>${t('рост продаж', 'сатуунун өсүшү')}` : `<i>+${num(c.after - c.before)}</i>${t('подписчиков', 'жазылуучу')}`}</b></button>`).join('');
+  window.caMotion?.();
 }
 function services() {
-  $('srv').innerHTML = S.services.map((s, i) => `<button data-s="${i}" id="sb${i}" aria-expanded="${i === svc}" aria-controls="sp${i}">${L(s.name)}</button><div class="sp" id="sp${i}" role="region" aria-labelledby="sb${i}"${i === svc ? '' : ' hidden'}><img src="${esc(s.photo)}" alt=""${i ? ' loading="lazy"' : ''}><div><div><p class="big">${L(s.short)}</p><p>${L(s.full)}</p><p class="fit"><b>${t('Кому подходит:', 'Кимге ылайыктуу:')}</b> ${L(s.fit)}</p></div><div><ul>${s.list[lang].map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="btn" target="_blank" rel="noopener" href="${wa(t('Здравствуйте! Интересует услуга: ', 'Саламатсызбы! Мени кызыктырган кызмат: ') + s.name[lang])}">${t('Заказать услугу', 'Кызматка заказ берүү')}</a></div></div></div>`).join('');
+  $('sl').innerHTML = S.services.map((s, i) => `<button data-s="${i}" id="sb${i}" aria-controls="sp${i}">${L(s.name)}<i class="pm"></i></button><div class="sp" id="sp${i}" role="region" aria-labelledby="sb${i}"><div><img src="${esc(s.photo)}" alt="" loading="lazy"><p class="big">${L(s.short)}</p><p>${L(s.full)}</p><p class="fit"><b>${t('Кому подходит:', 'Кимге ылайыктуу:')}</b> ${L(s.fit)}</p><ul>${s.list[lang].map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="btn" target="_blank" rel="noopener" href="${wa(t('Здравствуйте! Интересует услуга: ', 'Саламатсызбы! Мени кызыктырган кызмат: ') + s.name[lang])}">${t('Заказать услугу', 'Кызматка заказ берүү')}</a></div></div>`).join('');
+  if (!$('pics').children.length) $('pics').innerHTML = S.services.map(s => `<img src="${esc(s.photo)}" alt="" loading="lazy">`).join('');
+  pick();
+}
+function pick() {
+  S.services.forEach((_, i) => { $('sb' + i).setAttribute('aria-expanded', i === svc); $('sp' + i).classList.toggle('on', i === svc) });
+  if (svc < 0) return; const now = $('pics').querySelector('.on'), next = $('pics').children[svc];
+  if (now !== next) { $$('#pics img').forEach(m => m.classList.toggle('was', m === now)); now?.classList.remove('on'); next.classList.add('on') }
 }
 /* дорожка роста: k = 0 «до нас», k = 1 «сейчас» */
 function seek(k) {
@@ -87,7 +95,7 @@ const menu = o => { $('nav').classList.toggle('open', o); $('burger').setAttribu
 /* события */
 document.addEventListener('click', e => {
   const q = s => e.target.closest(s); let b;
-  if (b = q('[data-s]')) { const n = +b.dataset.s, wide = matchMedia('(min-width:861px)').matches; svc = n === svc && !wide ? -1 : n; services(); const el = $('sb' + n); el.focus({ preventScroll: true }); if (!wide && svc >= 0) { const y = el.getBoundingClientRect().top; if (y < 68 || y > innerHeight * .5) el.scrollIntoView({ block: 'start' }) } }
+  if (b = q('[data-s]')) { const n = +b.dataset.s, wide = matchMedia('(min-width:861px)').matches; svc = n === svc && !wide ? -1 : n; pick(); if (!wide && svc >= 0) setTimeout(() => { const y = b.getBoundingClientRect().top; if (y < 68 || y > innerHeight * .5) b.scrollIntoView({ block: 'start' }) }, 460) }
   else if (b = q('button[data-p]')) detail(b.dataset.p);
   else if (q('[data-close]') || e.target === $('dlg')) $('dlg').close();
   else if (b = q('[data-f]')) { filter = b.dataset.f; projects() }
@@ -115,7 +123,7 @@ $('r-go').onclick = e => { const m = review(); $('r-err').textContent = m; if (m
 $('rform').onsubmit = e => { e.preventDefault(); $('r-go').click() };
 
 /* активный пункт меню и кнопка «наверх» */
-const spy = () => { let id = 'home'; $$('main>section').forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) id = s.id }); if (innerHeight + scrollY > document.documentElement.scrollHeight - 8) id = 'contacts'; $$('#nav a').forEach(a => a.classList.toggle('on', a.hash === '#' + id)); $('up').classList.toggle('show', scrollY > innerHeight * .8) };
+const spy = () => { let id = 'home'; $$('main>section').forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) id = s.id }); if (innerHeight + scrollY > document.documentElement.scrollHeight - 8) id = 'contacts'; $$('#nav a').forEach(a => a.classList.toggle('on', a.hash === '#' + id)); $('up').classList.toggle('show', $('services').getBoundingClientRect().top < 80) };
 addEventListener('scroll', spy, { passive: true });
 
 render(); spy();

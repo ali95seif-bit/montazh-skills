@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Content Academy</title>
-<meta name="claude:search" content="Bilingual Russian and Kyrgyz website of Content Academy, a Bishkek content and Instagram marketing team. Visitors browse services, client accounts, growth results and projects, switch language and write on WhatsApp. Deep navy agency page with orange headings, a full-screen showreel, a playable before-and-now growth timeline and a star-rating review form.">
+<meta name="claude:search" content="Bilingual Russian and Kyrgyz website of Content Academy, a Bishkek content and Instagram marketing team. Visitors browse services, client accounts, growth results and projects, switch language and write on WhatsApp. Deep navy agency page with orange headings, a full-screen showreel that shrinks into a phone reel on scroll, a playable before-and-now growth timeline and a star-rating review form.">
 <meta name="description" content="Content Academy, Бишкек. Помогаем бизнесу находить клиентов через Instagram: стратегия, контент, маркетинг.">
 <meta name="theme-color" content="#040e29">
 <link rel="icon" href="img/logo.jpg">
@@ -31,24 +31,28 @@
 
 <main>
 <section id="home">
-  <video autoplay muted loop playsinline poster="img/reel.jpg" aria-hidden="true"><source src="img/reel.mp4" type="video/mp4"></video>
-  <div class="wrap">
+  <div class="stage">
+  <div class="film" aria-hidden="true"><video autoplay muted loop playsinline poster="img/reel.jpg"><source src="img/reel.mp4" type="video/mp4"></video><i class="shade"></i>
+    <div class="rui"><span class="acts"><svg viewBox="0 0 24 24"><path d="M12 20S3.5 15 3.5 9A4.5 4.5 0 0 1 12 6.8 4.5 4.5 0 0 1 20.500 9C20.500 15 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M20.500 11.500a8.500 8.500 0 0 1-12.400 7.500L3.500 20.500 5 16A8.500 8.500 0 1 1 20.500 11.500z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10.500 13.500M21 3l-6.500 18-4-7.500L3 9.500z"/></svg></span><span class="who-r"><img src="img/logo.jpg" alt="">contentacademy.kg</span></div>
+  </div>
+  <div class="wrap hero">
     <h1 data-ky="Бизнеске Instagram аркылуу кардар алып келебиз">Приводим бизнесу клиентов через Instagram</h1>
     <div class="under">
       <p data-ky="Биз — Бишкектеги Content Academy командасы. Стратегия түзүп, видео тартып, маркетингди жүргүзөбүз: сизди таанып, жазылып, сатып алышы үчүн.">Мы — команда Content Academy из Бишкека. Строим стратегию, снимаем и ведём маркетинг, чтобы вас узнавали, подписывались и покупали.</p>
       <div class="btns"><a class="btn" data-wa data-ky="WhatsApp'ка жазуу">Написать в WhatsApp</a><a class="btn ghost" href="#experience" data-ky="Натыйжаларды көрүү">Смотреть результаты</a></div>
     </div>
   </div>
+  <div class="after"><p data-ky="Ролик тартабыз">Снимаем ролик</p><p data-ky="ал кардарыңызды табат">и он находит вашего клиента</p></div>
+  </div>
 </section>
 
 <section id="services"><div class="wrap">
   <h2 data-ky="Биздин кызматтар">Наши услуги</h2>
-  <div class="srv" id="srv"></div>
-</div></section>
+  </div><div class="srv" id="srv"><div class="sl" id="sl"></div><div class="pics" id="pics" aria-hidden="true"></div></div></section>
 
 <section id="clients">
   <div class="wrap row"><div><h2 data-ky="Биз иштеген аккаунттар">Аккаунты, с которыми мы работаем</h2><p data-ky="Бул бизнестер азыр биз менен иштейт. Кирип, өзүңүз көрүңүз.">Эти компании сотрудничают с нами сейчас. Зайдите и посмотрите сами.</p></div>
-  <div class="arrows" id="arrows"><button id="prev" aria-label="Назад">←</button><button id="next" aria-label="Вперёд">→</button></div></div>
+  <div class="arrows" id="arrows"><button id="prev" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button id="next" aria-label="Вперёд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
   <div class="gal" id="gal" tabindex="0" aria-label="Аккаунты клиентов"></div>
 </section>
 
@@ -62,10 +66,10 @@
   <div class="facts" id="facts"></div>
   <h3 data-ky="Кантип иштейбиз">Как мы работаем</h3>
   <ol class="steps">
-    <li><h3 data-ky="Таанышуу">Знакомимся</h3><p data-ky="Бизнесиңизди, товарыңызды жана максатыңызды талкуулайбыз.">Обсуждаем ваш бизнес, товар и цель.</p></li>
-    <li><h3 data-ky="Стратегия">Стратегия</h3><p data-ky="Кимге, эмнени жана кантип көрсөтөрүбүздү чечебиз.">Решаем, кому, что и как показывать.</p></li>
-    <li><h3 data-ky="Контент">Контент</h3><p data-ky="Ойлоп табабыз, тартабыз, монтаждайбыз жана жарыялайбыз.">Придумываем, снимаем, монтируем и публикуем.</p></li>
-    <li><h3 data-ky="Өсүш">Рост</h3><p data-ky="Натыйжаны карап, иштегенди күчөтөбүз.">Смотрим на результат и усиливаем то, что работает.</p></li>
+    <li style="--i:0"><h3 data-ky="Таанышуу">Знакомимся</h3><p data-ky="Бизнесиңизди, товарыңызды жана максатыңызды талкуулайбыз.">Обсуждаем ваш бизнес, товар и цель.</p></li>
+    <li style="--i:1"><h3 data-ky="Стратегия">Стратегия</h3><p data-ky="Кимге, эмнени жана кантип көрсөтөрүбүздү чечебиз.">Решаем, кому, что и как показывать.</p></li>
+    <li style="--i:2"><h3 data-ky="Контент">Контент</h3><p data-ky="Ойлоп табабыз, тартабыз, монтаждайбыз жана жарыялайбыз.">Придумываем, снимаем, монтируем и публикуем.</p></li>
+    <li style="--i:3"><h3 data-ky="Өсүш">Рост</h3><p data-ky="Натыйжаны карап, иштегенди күчөтөбүз.">Смотрим на результат и усиливаем то, что работает.</p></li>
   </ol>
 </div></section>
 
@@ -84,7 +88,6 @@
         <div class="ph-bt"><span data-ky="Жазылуу">Подписаться</span><span data-ky="Билдирүү">Сообщение</span></div>
         <div class="ph-grid"><img src="img/reel1.jpg" alt=""><img src="img/reel2.jpg" alt=""><img src="img/reel3.jpg" alt=""><img src="img/reel4.jpg" alt=""><img src="img/reel5.jpg" alt=""><img src="img/reel6.jpg" alt=""></div>
       </div></div>
-    <p><b data-ky="Биздин команда:">Наша команда:</b> <span data-ky="Сейтек, Куба, Элмир, Гулина">Сейтек, Куба, Элмир, Гулина</span></p>
   </div>
   <div>
     <h2 data-ky="Биз жөнүндө">О нас</h2>
@@ -96,7 +99,9 @@
       <details name="ab"><summary data-ky="Эмне үчүн бизди тандашат">Почему выбирают нас</summary><p data-ky="Натыйжабызды текшерсе болот: кардарларыбыздын аккаунттары ачык. Кааласаңыз, азыр кирип көрүңүз.">Наши результаты можно проверить: аккаунты клиентов открыты, зайдите в любой прямо сейчас.</p><a class="more-l" href="#clients" data-ky="Аккаунттарды көрүү">Посмотреть аккаунты</a></details>
     </div>
   </div>
-</div></section>
+  </div>
+  <div class="wrap team"><h3 data-ky="Биздин команда">Наша команда</h3><p><span>Сейтек</span> <span>Куба</span> <span>Элмир</span> <span>Гулина</span></p></div>
+</section>
 
 <section id="reviews"><div class="wrap">
   <div class="head"><h2 data-ky="Пикирлер">Отзывы</h2><p data-ky="Биз менен иштедиңизби? Жылдызча коюп, пикириңизди жазыңыз.">Работали с нами? Поставьте звёзды и напишите, как всё прошло.</p></div>
@@ -117,7 +122,7 @@
 
 <section id="contacts"><div class="wrap con">
   <div>
-    <h2 data-ky="Кийинки ийгиликтүү долбоор — сиздин бизнес">Следующий кейс — ваш бизнес</h2>
+    <h2 data-ky="Кийинки ийгиликтүү долбоор — сиздин бизнес">Следующий кейс — ваш бизнес</h2>
     <p class="lead" data-ky="Бизге жазыңыз, бизнесиңизди кантип өнүктүрүүнү чогуу сүйлөшөбүз.">Напишите нам, и мы обсудим, как привлечь клиентов именно вам.</p>
     <a class="tel" data-tel></a>
     <div class="btns"><a class="btn" data-wa data-ky="WhatsApp'ка жазуу">Написать в WhatsApp</a><a class="btn ghost" data-tel-btn data-ky="Чалуу">Позвонить</a></div>
@@ -136,10 +141,13 @@
 </main>
 
 <footer><div class="wrap"><a class="logo" href="#home"><img src="img/logo.jpg" alt="" width="44" height="44"><span>Content Academy</span></a><div class="fl" id="fl"></div></div></footer>
-<a id="up" href="#home" aria-label="На главную">↑</a>
-<dialog id="dlg" aria-labelledby="dlg-h"><button id="dlg-x" aria-label="Закрыть">×</button><div id="dlg-b"></div></dialog>
+<a id="up" href="#home" aria-label="На главную"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+<dialog id="dlg" aria-labelledby="dlg-h"><button id="dlg-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><div id="dlg-b"></div></dialog>
 
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
