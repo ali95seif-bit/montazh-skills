@@ -1,50 +1,52 @@
-/* Анимации при прокрутке (GSAP). Без этого файла или при «уменьшить движение» сайт работает так же, только без них. */
-if (window.gsap && window.ScrollTrigger) {
-  gsap.registerPlugin(ScrollTrigger);
-  const $ = q => document.querySelector(q), root = document.documentElement;
-  const motion = '(prefers-reduced-motion: no-preference)';
-  let on = false, pics = [];
+/* Движение: объектив на главной и несколько спокойных анимаций при прокрутке.
+   Если 3D не поддерживается или включено «уменьшить движение», остаётся обычная страница с готовым снимком объектива. */
+{
+  const $ = q => document.querySelector(q), root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.gsap && window.ScrollTrigger && !calm) {
+    gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
+    root.classList.add('anim');
+    const stage = $('.stage'), video = $('#reel'), scene = { p: 0 }; let L = null, seen = true;
 
-  /* фото проектов чуть сдвигаются внутри рамки; вызывается и после фильтра */
-  window.caMotion = () => {
-    pics.forEach(t => { t.scrollTrigger?.kill(); t.kill() }); pics = [];
-    if (on) pics = gsap.utils.toArray('.im').map(m => gsap.fromTo(m.firstElementChild, { yPercent: -12 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: m, start: 'top bottom', end: 'bottom top', scrub: true } }));
-  };
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom bottom', scrub: .7 } })
+      .to(scene, { p: 1, duration: .86 }, 0)
+      .fromTo('.hero', { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -60, duration: .13 }, .02)
+      .fromTo('.veil', { opacity: 0 }, { opacity: 1, duration: .12 }, .76)
+      .fromTo('.inside', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .12, ease: 'power2.out' }, .79)
+      .to({}, { duration: .09 }, .91);
 
-  const mm = gsap.matchMedia();
-  mm.add(motion + ' and (min-height: 520px)', () => {
-    root.classList.add('anim'); on = true;
-
-    /* главная: полный экран → вертикальный ролик 9:16 */
-    const stage = $('.stage'), film = $('.film');
-    const box = () => {
-      const W = stage.clientWidth, H = stage.clientHeight, phone = W <= 600;
-      const h = phone ? H * .6 : Math.min(H * .86, W * .5), w = h * 9 / 16, x = (W - w) / 2, y = phone ? 20 : (H - h) / 2;
-      for (const [k, v] of Object.entries({ rx: x, ry: y, rw: w, rh: h })) stage.style.setProperty('--' + k, v + 'px');
-      return `inset(${y}px ${x}px ${H - y - h}px ${x}px round 28px)`;
+    const flat = () => { /* нет 3D: показываем видео обычным способом */ root.classList.add('flat'); gsap.fromTo(video, { opacity: 0 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: '#home', start: '25% top', end: '60% top', scrub: true } }) };
+    const boot = async () => {
+      try {
+        await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/lens.js'; s.onload = ok; s.onerror = no; document.head.append(s) });
+        await Promise.race([document.fonts.load('600 40px Geologica', 'CONTENT БИШКЕК'), new Promise(r => setTimeout(r, 1500))]);
+        L = window.caLens($('#lens'), video, 'img/reel.jpg');
+        const fit = () => L.size(stage.clientWidth, stage.clientHeight); fit(); new ResizeObserver(fit).observe(stage);
+        $('#lens').addEventListener('webglcontextlost', () => { L = null; root.classList.remove('gl'); flat() });
+        root.classList.add('gl');
+        gsap.ticker.add(() => { if (L && seen && !document.hidden) { L.set(scene.p); L.frame() } });
+        if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => L?.mouse(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1), { passive: true });
+      } catch { flat() }
     };
-    box();
-    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#home', start: 'top 68px', end: 'bottom bottom', scrub: .4, invalidateOnRefresh: true } })
-      .fromTo('.hero', { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -70, duration: .28 }, 0)
-      .fromTo(film, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: box, duration: .62, ease: 'power2.inOut' }, .05)
-      .to('.shade', { opacity: 0, duration: .4 }, .15)
-      .fromTo('.rui', { opacity: 0 }, { opacity: 1, duration: .15 }, .58)
-      .fromTo('.after p:first-child', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .16, ease: 'power2.out' }, .32)
-      .fromTo('.after p:last-child', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .16, ease: 'power2.out' }, .5)
-      .to({}, { duration: .18 });
+    if (document.readyState === 'complete') boot(); else addEventListener('load', boot);
+    new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) video.play().catch(() => {}); else video.pause() }).observe(stage);
 
-    /* этапы вырастают лестницей */
-    gsap.from('.steps li', { clipPath: innerWidth > 860 ? 'inset(100% 0% 0% 0%)' : 'inset(0% 100% 0% 0%)', duration: .8, ease: 'expo.out', stagger: .14, clearProps: 'clipPath', scrollTrigger: { trigger: '.steps', start: 'top 78%', once: true } });
-
+    /* остальное пересоздаётся, когда меняются язык или фильтр */
+    let ctx, h = 0, timer;
+    window.caMotion = () => {
+      ctx?.revert();
+      ctx = gsap.context(() => {
+        gsap.from('.disc circle:last-child', { strokeDashoffset: 1, duration: 1.6, ease: 'power3.inOut', stagger: .16, scrollTrigger: { trigger: '.rings', start: 'top 72%', once: true } });
+        const c = gsap.timeline({ scrollTrigger: { trigger: '.plot', start: 'top 70%', once: true } });
+        c.from('.plot svg', { clipPath: 'inset(-5% 100% -5% 0%)', duration: 1.7, ease: 'power3.inOut' }).from('.pt.end', { scale: 0, duration: .5, ease: 'back.out(2)', stagger: .07 }, '-=.35').from('.lb.b', { opacity: 0, x: -14, duration: .6, ease: 'power2.out', stagger: .07 }, '<');
+        const li = gsap.utils.toArray('.steps li'), lit = k => li.forEach((e, i) => e.classList.toggle('lit', k >= i / 4 - .002));
+        lit(0); ScrollTrigger.create({ trigger: '.steps', start: 'top 74%', end: innerWidth > 700 ? 'top 24%' : 'bottom 55%', onUpdate: s => { lit(s.progress); gsap.set('#mark', { x: s.progress * ($('.ruler').clientWidth - 3) }); $('.steps').style.setProperty('--my', s.progress * ($('.steps').clientHeight - 3) + 'px') } });
+        gsap.utils.toArray('.im').forEach(m => gsap.fromTo(m.firstElementChild, { yPercent: -10.5 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: m, start: 'top bottom', end: 'bottom top', scrub: true } }));
+        gsap.fromTo('.phone', { rotateY: -26, rotateX: 9 }, { rotateY: 10, rotateX: -3, ease: 'none', scrollTrigger: { trigger: '.tilt', start: 'top bottom', end: 'bottom top', scrub: .6 } });
+        gsap.fromTo('.bglens', { rotate: -14 }, { rotate: 10, ease: 'none', scrollTrigger: { trigger: '#contacts', start: 'top bottom', end: 'bottom bottom', scrub: .6 } });
+      });
+      ScrollTrigger.refresh();
+    };
     window.caMotion();
-
-    /* высота страницы меняется (язык, услуги, фильтр) — пересчитать точки */
-    let h = 0, timer; const ro = new ResizeObserver(() => { const n = document.body.offsetHeight; if (n !== h) { h = n; clearTimeout(timer); timer = setTimeout(() => ScrollTrigger.refresh(), 200) } });
-    ro.observe(document.body);
-    return () => { ro.disconnect(); clearTimeout(timer); on = false; window.caMotion(); root.classList.remove('anim'); };
-  });
-
-  /* вне экрана видео не крутится */
-  const v = $('#home video');
-  if (matchMedia(motion).matches) new IntersectionObserver(e => e[0].isIntersecting ? v.play().catch(() => {}) : v.pause()).observe($('.stage'));
+    new ResizeObserver(() => { const n = document.body.offsetHeight; if (n !== h) { h = n; clearTimeout(timer); timer = setTimeout(() => ScrollTrigger.refresh(), 200) } }).observe(document.body);
+  } else document.querySelectorAll('.steps li').forEach(e => e.classList.add('lit'));
 }
