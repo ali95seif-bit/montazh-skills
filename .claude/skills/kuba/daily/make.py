@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ежедневный ролик про монтаж (стиль Куба). Голос по желанию: в story.json "voice":{"file":"voice.mp3","parts":[[начало,конец] на каждую сцену]}.  python3 make.py story.json OUT.mp4 REPO
+"""Ежедневный ролик для бизнеса (стиль Куба). Голос по желанию: в story.json "voice":{"file":"voice.mp3","parts":[[начало,конец] на каждую сцену]}.  python3 make.py story.json OUT.mp4 REPO
 Из story.json собирает сцены, звук и рендерит HyperFrames. Рядом с OUT кладёт check.jpg."""
 import sys,json,random,subprocess,os,shutil,html as H,re
 import numpy as np,soundfile as sf
@@ -84,11 +84,12 @@ def obj(n,s,t):
         return f'<div class="panel eqp" id="{p}">{bars}</div>'
     if k=='chat':
         ft(f'#{p}','{y:160,rotationX:-24}','{y:0,rotationX:4}',.7,'power3.out',t-.25);o=''
+        nm=esc(s.get('name','Claude'))
         for i,m in enumerate(s['messages']):
             q=t+.6+i*.7;ft(f'#{p}m{i}',"{opacity:0,scale:.5,y:60,transformOrigin:'100% 100%'}",'{opacity:1,scale:1,y:0}',.34,'back.out(1.8)',q);C('pop',q,-16)
             o+=f'<div class="bub" id="{p}m{i}" style="top:{120+i*150}px">{esc(m)}</div>'
         q=t+.6+len(s['messages'])*.7;ft(f'#{p}y','{opacity:0,y:30}','{opacity:1,y:0}',.2,'power2.out',q-.3)
-        return f'<div class="panel chat" id="{p}"><div class="bar"><u></u><u></u><u></u><span>Claude</span></div>{o}<div class="typ" id="{p}y"><i></i><i></i><i></i></div></div>'
+        return f'<div class="panel chat" id="{p}"><div class="bar"><u></u><u></u><u></u><span>{nm}</span></div>{o}<div class="typ" id="{p}y"><i></i><i></i><i></i></div></div>'
     if k in('compare','list'):
         it=s['pair'] if k=='compare' else s['items'];o='';hh=210 if k=='compare' else 170
         for i,m in enumerate(it):
