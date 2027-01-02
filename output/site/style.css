@@ -146,4 +146,8 @@ body{font-size:16px}header{gap:6px}.logo{gap:10px}header .logo span{width:min-co
 .bglens{--w:190vw;left:-45vw;top:-50vw}.team p{font-size:13.6vw}}
 @media(max-width:700px) and (max-height:720px){.hero .ghost{display:none}.hero p{margin-top:14px;line-height:1.45}.hero .btns{margin-top:20px}}
 @media(max-height:480px) and (min-width:701px){.hero .ghost{display:none}h1{font-size:34px}.hero{padding-top:56px}.hero p{margin-top:12px;max-width:34ch;font-size:16px;line-height:1.4}.hero .btns{margin-top:16px}.hero .btn{min-height:46px;padding:8px 22px}}
+/* место под значок Netlify внизу справа: он обязателен на бесплатном тарифе */
+footer{padding-bottom:84px}.anim .inside{bottom:clamp(66px,9vh,100px)}
+@media(max-width:700px){.hero{padding-bottom:max(60px,env(safe-area-inset-bottom))}.hero p{margin-top:16px}.hero .btns{margin-top:22px;gap:4px}.hero .ghost{min-height:44px;padding:0;border:0;text-decoration:underline;text-decoration-color:var(--or);text-underline-offset:7px}.hero .ghost:hover{background:none;color:var(--or)}}
+@media(max-width:700px) and (max-height:720px){.hero p{margin-top:12px;font-size:16px}.hero .btns{margin-top:16px}h1{font-size:clamp(30px,8.9vw,38px)}}
 @media(prefers-reduced-motion:reduce){*,::before,::after,::backdrop{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
